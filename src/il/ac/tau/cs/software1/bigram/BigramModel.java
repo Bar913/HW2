@@ -224,8 +224,31 @@ public class BigramModel {
      * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
      */
     public boolean isLegalSentence(String sentence) { // Question 5
-        
-        return false;
+        String[] tokens = sentence.split("\\s+");
+        if (sentence.trim().isEmpty()) {
+            return true;
+        }
+
+        int next_word_index = findIndex(mVocabulary, tokens[0]);
+
+        if ((tokens.length == 1) && (findIndex(mVocabulary, tokens[0]) == ELEMENT_NOT_FOUND)){
+            return false;
+        }
+
+        for (int i = 0; i < (tokens.length - 1) && (tokens.length > 1); i++) {
+            int curr_word_index = next_word_index;
+            next_word_index = findIndex(mVocabulary, tokens[i+1]);
+
+            if ((curr_word_index != ELEMENT_NOT_FOUND) && (next_word_index != ELEMENT_NOT_FOUND)) {
+                if (!(mBigramCounts[curr_word_index][next_word_index] >= 1)){
+                    return false;
+                }
+            }
+            else{
+                return false;
+            }
+        }
+        return true;
     }
 
     ///////////////////////////////////////////////////////////////////////////
