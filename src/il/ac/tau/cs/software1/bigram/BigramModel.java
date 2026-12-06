@@ -199,7 +199,7 @@ public class BigramModel {
 
         for (int i = 0; i < Vocabulary_length; i++){
             line = reader.readLine();
-            tokens = line.split(",");
+            tokens = line.split(",", 2);
             mVocabulary[i] = tokens[1];
         }
         reader.close();
